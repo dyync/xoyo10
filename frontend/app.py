@@ -2128,17 +2128,18 @@ def create_app():
         
         
         with gr.Tabs() as fun_tabs:
-        
-
-
-            with gr.TabItem("Prompt", id=0):
+            with gr.TabItem("Text", id=0):
+                with gr.Row() as vllm_prompt_output:
+                    output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=True)
+                with gr.Row() as vllm_prompt:
+                    prompt_btn = gr.Button("PROMPT")
                 with gr.Row(visible=True) as row_vllm_prompt:
-                    with gr.Column(scale=2):
+                    with gr.Column(scale=1):
                         with gr.Accordion(("Prompt Parameters"), open=True, visible=True) as acc_prompt:
 
                             llm_prompt_components = PromptComponents(
-                                vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_oai", show_label=False, info="Select a vllms_prompt or create a new one. Where?"),
-                                port=gr.Slider(1370, 1380, step=1, value=1371, label="port", info=f"Choose a port."),
+                                vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_xoo", show_label=False, info="Select a vllms_prompt or create a new one. Where?"),
+                                port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port."),
                                 prompt = gr.Textbox(placeholder=f'{PROMPT}', value=f'{PROMPT}', label="Prompt", show_label=True, visible=True),
                                 top_p=gr.Slider(0.01, 1.0, step=0.01, value=0.95, label="top_p", info=f'Float that controls the cumulative probability of the top tokens to consider'),
                                 temperature=gr.Slider(0.0, 0.99, step=0.01, value=0.8, label="temperature", info=f'Float that controls the randomness of the sampling. Lower values make the model more deterministic, while higher values make the model more random. Zero means greedy sampling'),
@@ -2149,10 +2150,7 @@ def create_app():
                                 vllmsprompt=gr.Radio(["vLLM1", "vLLM2", "Create New"], value="vLLM1", show_label=False, info="Select a vLLM or create a new one. Where?") 
                 
                     with gr.Column(scale=1):
-                        with gr.Row() as vllm_prompt_output:
-                            output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=True)
-                        with gr.Row() as vllm_prompt:
-                            prompt_btn = gr.Button("PROMPT")
+
         
         
 
@@ -2180,9 +2178,12 @@ def create_app():
                     image_prompt = gr.Textbox(placeholder=f'Two dragons fighting in space', value=f'Two dragons fighting in space', label="Image prompt", show_label=False, visible=True, lines=2)
                 with gr.Row(visible=True) as row_image_out:
                     image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False)
+                with gr.Row() as row_image_generate:
+                    image_generate_btn = gr.Button("Image generate")
+                
                 with gr.Row(visible=True) as row_image:
                     with gr.Column(scale=2):
-                        with gr.Accordion(("Image"), open=True, visible=True) as acc_image:
+                        with gr.Accordion(("Settings"), open=True, visible=True) as acc_image_settings:
                             image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
                             
                             image_device=gr.Radio(["cpu", "cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
@@ -2191,8 +2192,6 @@ def create_app():
                     with gr.Column(scale=1):
                         with gr.Row() as row_image_output:
                             image_path = gr.Textbox(visible=True)
-                        with gr.Row() as row_image_generate:
-                            image_generate_btn = gr.Button("Image generate")
                                             
             with gr.TabItem("Video", id=3):
                 with gr.Row(visible=True) as row_video_output:

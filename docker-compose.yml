@@ -199,37 +199,6 @@ services:
       "--max-model-len", "4096"
     ]
 
-  vllm2:
-    build:
-      context: ./vllm2
-    image: vllm/vllm-openai:v0.8.5
-    runtime: nvidia
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    ports:
-      - "1371:1371"
-    networks:
-      - sys_net
-    container_name: container_vllm_oai
-    volumes:
-      - /root/.cache/huggingface/hub:/root/.cache/huggingface/hub
-      - /models:/root/.cache/huggingface/hub
-    shm_size: 8gb
-    environment:
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NCCL_DEBUG=INFO
-    command: [
-      "--model", "Qwen/Qwen2.5-1.5B-Instruct",
-      "--port", "1371",
-      "--tensor-parallel-size", "2",
-      "--gpu-memory-utilization", "0.77",
-      "--max-model-len", "4096",
-    ]
     
   frontend:
     build:
